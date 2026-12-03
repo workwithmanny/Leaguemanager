@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Not Found</title>
+    <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navigation :: navigation(active='')}"></div>
+
+<main>
+    <div class="form-card">
+        <h1>Not found</h1>
+        <p class="subtitle" th:text="${errorMessage}">The record you asked for does not exist.</p>
+        <p><a th:href="@{/teams}">← Back to teams</a></p>
+    </div>
+</main>
+
+</body>
+</html>
