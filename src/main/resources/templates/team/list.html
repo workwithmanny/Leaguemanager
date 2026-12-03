@@ -22,6 +22,12 @@
     This team still has players, so it can't be deleted. Delete or move its players first.
   </div>
 
+  <div class="recent" th:if="${!#lists.isEmpty(recentTeams)}">
+    <span class="recent-label">Recently viewed:</span>
+    <a class="badge" th:each="recent : ${recentTeams}"
+       th:href="@{/teams/{id}(id=${recent.id})}" th:text="${recent.name}"></a>
+  </div>
+
   <div class="card">
     <table>
       <tr>

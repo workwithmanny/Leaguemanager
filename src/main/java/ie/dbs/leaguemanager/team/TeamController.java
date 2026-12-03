@@ -1,10 +1,14 @@
 package ie.dbs.leaguemanager.team;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Controller
 @RequestMapping("/teams")
@@ -17,23 +21,42 @@ public class TeamController {
     }
 
     @GetMapping
-    public String listTeams(Model model) {
+    public String listTeams(Model model, HttpSession session) {
         model.addAttribute("teams", teamService.getTeams());
+
+        List<Team> recentTeams = new ArrayList<>();
+        for (Long teamId : getRecentTeamIds(session)) {
+            Team team = teamService.getTeamById(teamId);
+            if (team != null) {
+                recentTeams.add(team);
+            }
+        }
+        model.addAttribute("recentTeams", recentTeams);
+
         return "team/list";
     }
 
     @GetMapping("/{id}")
-    public String showTeam(@PathVariable Long id, Model model) {
+    public String showTeam(@PathVariable Long id, Model model, HttpSession session) {
         Team team = teamService.getTeamById(id);
 
         if (team == null) {
             return "redirect:/teams";
         }
 
+        List<Long> recentTeamIds = getRecentTeamIds(session);
+        recentTeamIds.remove(id);
+        recentTeamIds.add(0, id);
+        if (recentTeamIds.size() > 5) {
+            recentTeamIds.remove(5);
+        }
+        session.setAttribute("recentTeamIds", recentTeamIds);
+
         model.addAttribute("team", team);
         model.addAttribute("squad", teamService.getSquad(id));
         return "team/view";
     }
+
     @GetMapping("/new")
     public String showCreateForm(Model model) {
         model.addAttribute("teamForm", new TeamForm());
@@ -99,5 +122,16 @@ public class TeamController {
 
         teamService.deleteTeam(id);
         return "redirect:/teams";
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Long> getRecentTeamIds(HttpSession session) {
+        List<Long> recentTeamIds = (List<Long>) session.getAttribute("recentTeamIds");
+
+        if (recentTeamIds == null) {
+            recentTeamIds = new ArrayList<>();
+        }
+
+        return recentTeamIds;
     }
 }

@@ -350,3 +350,19 @@ nav {
 .name a:hover {
     text-decoration: underline;
 }
+.recent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.recent-label {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.recent a.badge {
+    text-decoration: none;
+}

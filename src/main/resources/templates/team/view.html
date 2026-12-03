@@ -12,7 +12,7 @@
 <main>
     <div class="header">
         <div>
-            <td class="name"><a th:href="@{/teams/{id}(id=${team.id})}" th:text="${team.name}"></a></td>
+            <h1 th:text="${team.name}">Team name</h1>
             <p class="subtitle" th:text="'Manager: ' + ${team.managerName}">Manager</p>
         </div>
         <a class="btn-primary" sec:authorize="hasRole('ADMIN')"
