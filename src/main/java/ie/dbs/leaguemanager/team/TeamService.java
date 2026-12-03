@@ -26,12 +26,22 @@ public class TeamService {
         return teamRepository.findAll();
     }
 
-    // This returns null when no team has that id
+    // throws TeamNotFoundException if no team has that id
     @Transactional(readOnly = true)
     public Team getTeamById(Long id) {
-        return teamRepository
-                .findById(id)
-                .orElse(null);
+        return teamRepository.findById(id)
+                .orElseThrow(() -> new TeamNotFoundException(id));
+    }
+    
+    @Transactional(readOnly = true)
+    public List<Team> getTeamsByIds(List<Long> ids) {
+        List<Team> teams = new ArrayList<>();
+
+        for (Long id : ids) {
+            teamRepository.findById(id).ifPresent(team -> teams.add(team));
+        }
+
+        return teams;
     }
 
     @Transactional(readOnly = true)

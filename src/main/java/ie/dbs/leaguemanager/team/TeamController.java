@@ -24,14 +24,7 @@ public class TeamController {
     public String listTeams(Model model, HttpSession session) {
         model.addAttribute("teams", teamService.getTeams());
 
-        List<Team> recentTeams = new ArrayList<>();
-        for (Long teamId : getRecentTeamIds(session)) {
-            Team team = teamService.getTeamById(teamId);
-            if (team != null) {
-                recentTeams.add(team);
-            }
-        }
-        model.addAttribute("recentTeams", recentTeams);
+        model.addAttribute("recentTeams", teamService.getTeamsByIds(getRecentTeamIds(session)));
 
         return "team/list";
     }
@@ -40,9 +33,7 @@ public class TeamController {
     public String showTeam(@PathVariable Long id, Model model, HttpSession session) {
         Team team = teamService.getTeamById(id);
 
-        if (team == null) {
-            return "redirect:/teams";
-        }
+
 
         List<Long> recentTeamIds = getRecentTeamIds(session);
         recentTeamIds.remove(id);
@@ -78,10 +69,7 @@ public class TeamController {
     public String showEditForm(@PathVariable Long id, Model model) {
         Team team = teamService.getTeamById(id);
 
-        // wrong id or deleted team so just send them back to the list
-        if (team == null) {
-            return "redirect:/teams";
-        }
+       
 
         TeamForm teamForm = new TeamForm(team.getName(), team.getManagerName());
 
