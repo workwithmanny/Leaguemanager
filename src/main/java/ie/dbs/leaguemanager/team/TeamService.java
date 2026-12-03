@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import ie.dbs.leaguemanager.player.Player;
 
@@ -97,5 +98,53 @@ public class TeamService {
         playerRepository.save(player);
         return true;
     }
+    @Transactional(readOnly = true)
+    public List<TeamApiResponse> getTeamApiList() {
+        List<TeamApiResponse> responses = new ArrayList<>();
 
+        for (Team team : teamRepository.findAll()) {
+            responses.add(toApiResponse(team));
+        }
+
+        return responses;
+    }
+
+    @Transactional(readOnly = true)
+    public TeamApiResponse getTeamApiById(Long id) {
+        Team team = teamRepository.findById(id).orElse(null);
+
+        if (team == null) {
+            return null;
+        }
+
+        return toApiResponse(team);
+    }
+
+    @Transactional
+    public TeamApiResponse createTeamApi(TeamApiRequest request) {
+        Team team = new Team(request.getName(), request.getManagerName());
+        Team savedTeam = teamRepository.save(team);
+        return toApiResponse(savedTeam);
+    }
+
+    @Transactional
+    public TeamApiResponse updateTeamApi(Long id, TeamApiRequest request) {
+        Team team = teamRepository.findById(id).orElse(null);
+
+        if (team == null) {
+            return null;
+        }
+
+        team.setName(request.getName());
+        team.setManagerName(request.getManagerName());
+        return toApiResponse(teamRepository.save(team));
+    }
+
+    private TeamApiResponse toApiResponse(Team team) {
+        return new TeamApiResponse(
+                team.getId(),
+                team.getName(),
+                team.getManagerName(),
+                playerRepository.countByTeamId(team.getId()));
+    }
 }

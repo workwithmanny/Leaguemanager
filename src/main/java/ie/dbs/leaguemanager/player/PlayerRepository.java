@@ -8,4 +8,5 @@ public interface PlayerRepository extends JpaRepository<Player, Long> {
     boolean existsByTeamId(Long teamId);
     List<Player> findByTeamId(Long teamId);
     List<Player> findByTeamIdNot(Long teamId);
+    long countByTeamId(Long teamId);
 }
