@@ -342,3 +342,11 @@ nav {
     color: #4b5563;
     cursor: pointer;
 }
+.name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.name a:hover {
+    text-decoration: underline;
+}

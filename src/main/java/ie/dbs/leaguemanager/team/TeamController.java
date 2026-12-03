@@ -22,6 +22,18 @@ public class TeamController {
         return "team/list";
     }
 
+    @GetMapping("/{id}")
+    public String showTeam(@PathVariable Long id, Model model) {
+        Team team = teamService.getTeamById(id);
+
+        if (team == null) {
+            return "redirect:/teams";
+        }
+
+        model.addAttribute("team", team);
+        model.addAttribute("squad", teamService.getSquad(id));
+        return "team/view";
+    }
     @GetMapping("/new")
     public String showCreateForm(Model model) {
         model.addAttribute("teamForm", new TeamForm());

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Team Details</title>
+    <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navigation :: navigation(active='teams')}"></div>
+
+<main>
+    <div class="header">
+        <div>
+            <td class="name"><a th:href="@{/teams/{id}(id=${team.id})}" th:text="${team.name}"></a></td>
+            <p class="subtitle" th:text="'Manager: ' + ${team.managerName}">Manager</p>
+        </div>
+        <a class="btn-primary" sec:authorize="hasRole('ADMIN')"
+           th:href="@{/teams/{id}/edit(id=${team.id})}">Edit Team</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Shirt</th>
+            </tr>
+            <tr th:if="${#lists.isEmpty(squad)}">
+                <td class="empty" colspan="3">No players in this team yet.</td>
+            </tr>
+            <tr th:each="player : ${squad}">
+                <td class="name" th:text="${player.firstName + ' ' + player.lastName}"></td>
+                <td th:text="${player.position}"></td>
+                <td><span class="badge" th:text="${player.shirtNumber}"></span></td>
+            </tr>
+        </table>
+    </div>
+
+    <p><a th:href="@{/teams}">← Back to teams</a></p>
+    <p class="footer">Five-a-side League Manager</p>
+</main>
+
+</body>
+</html>

@@ -35,7 +35,7 @@
       </tr>
       <tr th:each="team : ${teams}">
         <td class="id" th:text="${team.id}"></td>
-        <td class="name" th:text="${team.name}"></td>
+        <td class="name"><a th:href="@{/teams/{id}(id=${team.id})}" th:text="${team.name}"></a></td>
         <td th:text="${team.managerName}"></td>
         <td sec:authorize="hasRole('ADMIN')">
           <div class="actions">
