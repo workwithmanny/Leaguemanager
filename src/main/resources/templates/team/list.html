@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
   <meta charset="UTF-8">
   <title>Team Management</title>
@@ -15,7 +15,7 @@
       <h1>Team Management</h1>
       <p class="subtitle">Register and manage the teams in your five-a-side league.</p>
     </div>
-    <a class="btn-primary" th:href="@{/teams/new}">+ Add New Team</a>
+    <a class="btn-primary" th:href="@{/teams/new}" sec:authorize="hasRole('ADMIN')">+ Add New Team</a>
   </div>
 
   <div class="alert" th:if="${param.deleteError}">
@@ -28,7 +28,7 @@
         <th>ID</th>
         <th>Team name</th>
         <th>Manager</th>
-        <th>Actions</th>
+        <th sec:authorize="hasRole('ADMIN')">Actions</th>
       </tr>
       <tr th:if="${#lists.isEmpty(teams)}">
         <td class="empty" colspan="4">No teams yet. Add your first team.</td>
@@ -37,7 +37,8 @@
         <td class="id" th:text="${team.id}"></td>
         <td class="name" th:text="${team.name}"></td>
         <td th:text="${team.managerName}"></td>
-        <td>
+        <td sec:authorize="hasRole('ADMIN')">
+          <div class="actions">
           <div class="actions">
             <a class="btn-edit" th:href="@{/teams/{id}/edit(id=${team.id})}">Edit</a>
             <form class="inline-form" th:action="@{/teams/{id}/delete(id=${team.id})}" method="post"

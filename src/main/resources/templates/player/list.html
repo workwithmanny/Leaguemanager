@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Player Management</title>
@@ -15,7 +15,7 @@
             <h1>Player Management</h1>
             <p class="subtitle">Manage the players in each team's squad.</p>
         </div>
-        <a class="btn-primary" th:href="@{/players/new}">+ Add New Player</a>
+        <a class="btn-primary" th:href="@{/players/new}" sec:authorize="hasRole('ADMIN')">+ Add New Player</a>
     </div>
 
     <div class="card">
@@ -26,7 +26,7 @@
                 <th>Position</th>
                 <th>Shirt</th>
                 <th>Team</th>
-                <th>Actions</th>
+                <th sec:authorize="hasRole('ADMIN')">Actions</th>
             </tr>
             <tr th:if="${#lists.isEmpty(players)}">
                 <td class="empty" colspan="6">No players yet. Add your first player.</td>
@@ -37,7 +37,7 @@
                 <td th:text="${player.position}"></td>
                 <td><span class="badge" th:text="${player.shirtNumber}"></span></td>
                 <td th:text="${player.team.name}"></td>
-                <td>
+                <td sec:authorize="hasRole('ADMIN')">
                     <div class="actions">
                         <a class="btn-edit" th:href="@{/players/{id}/edit(id=${player.id})}">Edit</a>
                         <form class="inline-form" th:action="@{/players/{id}/delete(id=${player.id})}" method="post"
