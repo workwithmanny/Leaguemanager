@@ -1,0 +1,52 @@
+### all teams
+GET http://localhost:8080/api/teams
+Authorization: Basic admin {{adminPassword}}
+
+### one team
+GET http://localhost:8080/api/teams/4
+Authorization: Basic admin {{adminPassword}}
+
+### team that doesnt exist
+GET http://localhost:8080/api/teams/999
+Authorization: Basic admin {{adminPassword}}
+
+### new team
+POST http://localhost:8080/api/teams
+Authorization: Basic admin {{adminPassword}}
+Content-Type: application/json
+
+{
+  "name": "Ballyfermot United",
+  "managerName": "Emmanuel Adeniyi"
+}
+
+### empty name should fail
+POST http://localhost:8080/api/teams
+Authorization: Basic admin {{adminPassword}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "managerName": "Nobody"
+}
+
+### update new team
+PUT http://localhost:8080/api/teams/7
+Authorization: Basic admin {{adminPassword}}
+Content-Type: application/json
+
+{
+  "name": "Ballyfermot United FC",
+  "managerName": "Emmanuel Adeniyi"
+}
+
+### cant delete man utd has players
+DELETE http://localhost:8080/api/teams/4
+Authorization: Basic admin {{adminPassword}}
+
+### delete new team
+DELETE http://localhost:8080/api/teams/7
+Authorization: Basic admin {{adminPassword}}
+
+### no login
+GET http://localhost:8080/api/teams
