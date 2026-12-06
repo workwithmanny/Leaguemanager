@@ -36,7 +36,9 @@ public class SecurityConfig {
                         .permitAll()
                 )
                 .httpBasic(withDefaults())
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"));
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
+                .exceptionHandling(exception -> exception.accessDeniedPage("/access-denied"));
+
 
         return http.build();
     }

@@ -9,5 +9,10 @@ public class LoginController {
     @GetMapping("/login")
     public String login() {
         return "authentication/login";
+
+    }
+    @GetMapping("/access-denied")
+    public String accessDenied() {
+        return "authentication/access-denied";
     }
 }
