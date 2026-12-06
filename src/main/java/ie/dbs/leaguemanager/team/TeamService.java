@@ -3,6 +3,8 @@ package ie.dbs.leaguemanager.team;
 import ie.dbs.leaguemanager.player.PlayerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -12,6 +14,7 @@ import ie.dbs.leaguemanager.player.Player;
 @Service
 public class TeamService {
 
+    private static final Logger logger = LoggerFactory.getLogger(TeamService.class);
     private final TeamRepository teamRepository;
     private final PlayerRepository playerRepository;
 
@@ -30,9 +33,12 @@ public class TeamService {
     @Transactional(readOnly = true)
     public Team getTeamById(Long id) {
         return teamRepository.findById(id)
-                .orElseThrow(() -> new TeamNotFoundException(id));
+                .orElseThrow(() -> {
+                    logger.warn("Team {} was not found", id);
+                    return new TeamNotFoundException(id);
+                });
     }
-    
+
     @Transactional(readOnly = true)
     public List<Team> getTeamsByIds(List<Long> ids) {
         List<Team> teams = new ArrayList<>();
@@ -51,12 +57,14 @@ public class TeamService {
 
     @Transactional
     public Team createTeam(TeamForm form) {
+        logger.info("Creating team {}", form.getName());
         Team team = new Team(form.getName(), form.getManagerName());
         return teamRepository.save(team);
     }
 
     @Transactional
     public Team updateTeam(Long id, TeamForm form) {
+        logger.info("Updating team {}", id);
         // load the whole team first or else it will have a duplicate
         Team team = teamRepository
                 .findById(id)
@@ -75,13 +83,13 @@ public class TeamService {
     // returns true if the team was deleted, false if no team had that id
     @Transactional
     public boolean deleteTeam(Long id) {
+        logger.info("Deleting team {}", id);
         if (!teamRepository.existsById(id)) {
             return false;
         }
 
         teamRepository.deleteById(id);
         return true;
-
     }
 
     @Transactional(readOnly = true)
@@ -97,6 +105,7 @@ public class TeamService {
     // moves the player onto this team, returns false if the team or player doesn't exist
     @Transactional
     public boolean assignPlayer(Long teamId, Long playerId) {
+        logger.info("Assigning player {} to team {}", playerId, teamId);
         Team team = teamRepository.findById(teamId).orElse(null);
         Player player = playerRepository.findById(playerId).orElse(null);
 
@@ -108,6 +117,7 @@ public class TeamService {
         playerRepository.save(player);
         return true;
     }
+
     @Transactional(readOnly = true)
     public List<TeamApiResponse> getTeamApiList() {
         List<TeamApiResponse> responses = new ArrayList<>();
@@ -132,6 +142,7 @@ public class TeamService {
 
     @Transactional
     public TeamApiResponse createTeamApi(TeamApiRequest request) {
+        logger.info("Creating team {} through the API", request.getName());
         Team team = new Team(request.getName(), request.getManagerName());
         Team savedTeam = teamRepository.save(team);
         return toApiResponse(savedTeam);
