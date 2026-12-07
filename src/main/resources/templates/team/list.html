@@ -45,7 +45,6 @@
         <td th:text="${team.managerName}"></td>
         <td sec:authorize="hasRole('ADMIN')">
           <div class="actions">
-          <div class="actions">
             <a class="btn-edit" th:href="@{/teams/{id}/edit(id=${team.id})}">Edit</a>
             <form class="inline-form" th:action="@{/teams/{id}/delete(id=${team.id})}" method="post"
                   onsubmit="return confirm('Delete this team?');">
