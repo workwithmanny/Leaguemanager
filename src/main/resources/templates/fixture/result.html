@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Enter Result</title>
+  <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navigation :: navigation(active='fixtures')}"></div>
+
+<main>
+  <div class="form-card">
+    <h1>Enter Result</h1>
+    <p class="subtitle"
+       th:text="${fixture.homeTeam.name + ' vs ' + fixture.awayTeam.name + ' – ' + #temporals.format(fixture.matchDate, 'dd MMM yyyy')}"></p>
+
+    <form th:action="@{/fixtures/{id}/result(id=${fixture.id})}" th:object="${resultForm}" method="post">
+      <div class="form-field">
+        <label for="homeScore" th:text="${fixture.homeTeam.name + ' score'}">Home score</label>
+        <input id="homeScore" type="number" min="0" th:field="*{homeScore}">
+        <div class="error" th:if="${#fields.hasErrors('homeScore')}" th:errors="*{homeScore}"></div>
+      </div>
+
+      <div class="form-field">
+        <label for="awayScore" th:text="${fixture.awayTeam.name + ' score'}">Away score</label>
+        <input id="awayScore" type="number" min="0" th:field="*{awayScore}">
+        <div class="error" th:if="${#fields.hasErrors('awayScore')}" th:errors="*{awayScore}"></div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn-save" type="submit">Save result</button>
+        <a class="cancel" th:href="@{/fixtures}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</main>
+
+</body>
+</html>
