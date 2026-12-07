@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Fixtures and Results</title>
+  <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navigation :: navigation(active='fixtures')}"></div>
+
+<main>
+  <div class="header">
+    <div>
+      <h1>Fixtures and Results</h1>
+      <p class="subtitle">Upcoming matches and final scores in the league.</p>
+    </div>
+    <a class="btn-primary" th:href="@{/fixtures/new}" sec:authorize="hasRole('ADMIN')">+ Add New Fixture</a>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Home team</th>
+        <th>Score</th>
+        <th>Away team</th>
+        <th sec:authorize="hasRole('ADMIN')">Actions</th>
+      </tr>
+      <tr th:if="${#lists.isEmpty(fixtures)}">
+        <td class="empty" colspan="5">No fixtures yet. Add your first match.</td>
+      </tr>
+      <tr th:each="fixture : ${fixtures}">
+        <td th:text="${#temporals.format(fixture.matchDate, 'dd MMM yyyy')}"></td>
+        <td class="name" th:text="${fixture.homeTeam.name}"></td>
+        <td>
+          <span th:if="${fixture.played}" th:text="${fixture.homeScore + ' - ' + fixture.awayScore}"></span>
+          <span th:unless="${fixture.played}">vs</span>
+        </td>
+        <td class="name" th:text="${fixture.awayTeam.name}"></td>
+        <td sec:authorize="hasRole('ADMIN')">
+          <div class="actions">
+            <a class="btn-edit" th:href="@{/fixtures/{id}/result(id=${fixture.id})}">Result</a>
+            <form class="inline-form" th:action="@{/fixtures/{id}/delete(id=${fixture.id})}" method="post"
+                  onsubmit="return confirm('Delete this fixture?');">
+              <button class="btn-delete" type="submit">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <p class="footer">Five-a-side League Manager</p>
+</main>
+
+</body>
+</html>
