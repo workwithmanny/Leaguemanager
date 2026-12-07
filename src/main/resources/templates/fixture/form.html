@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Fixture</title>
+    <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navigation :: navigation(active='fixtures')}"></div>
+
+<main>
+    <div class="form-card">
+        <h1>Add New Fixture</h1>
+
+        <form th:action="@{/fixtures}" th:object="${fixtureForm}" method="post">
+            <div class="form-field">
+                <label for="homeTeamId">Home team</label>
+                <select id="homeTeamId" th:field="*{homeTeamId}">
+                    <option value="">Select the home team</option>
+                    <option th:each="team : ${teams}" th:value="${team.id}" th:text="${team.name}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('homeTeamId')}" th:errors="*{homeTeamId}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="awayTeamId">Away team</label>
+                <select id="awayTeamId" th:field="*{awayTeamId}">
+                    <option value="">Select the away team</option>
+                    <option th:each="team : ${teams}" th:value="${team.id}" th:text="${team.name}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('awayTeamId')}" th:errors="*{awayTeamId}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="matchDate">Match date</label>
+                <input id="matchDate" type="date" th:field="*{matchDate}">
+                <div class="error" th:if="${#fields.hasErrors('matchDate')}" th:errors="*{matchDate}"></div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-save" type="submit">Save</button>
+                <a class="cancel" th:href="@{/fixtures}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>
