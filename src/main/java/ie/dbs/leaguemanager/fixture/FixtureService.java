@@ -9,6 +9,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Service
 public class FixtureService {
@@ -70,5 +74,33 @@ public class FixtureService {
 
         fixtureRepository.deleteById(id);
         return true;
+
+    }
+
+    @Transactional(readOnly = true)
+    public List<LeagueTableRow> getLeagueTable() {
+        Map<Long, LeagueTableRow> rows = new LinkedHashMap<>();
+
+        for (Team team : teamRepository.findAll()) {
+            rows.put(team.getId(), new LeagueTableRow(team));
+        }
+        // skip matches that haven't been played yet
+        for (Fixture fixture : fixtureRepository.findAll()) {
+            if (!fixture.isPlayed()) {
+                continue;
+            }
+
+            rows.get(fixture.getHomeTeam().getId())
+                    .addResult(fixture.getHomeScore(), fixture.getAwayScore());
+            rows.get(fixture.getAwayTeam().getId())
+                    .addResult(fixture.getAwayScore(), fixture.getHomeScore());
+        }
+
+        List<LeagueTableRow> table = new ArrayList<>(rows.values());
+        table.sort(Comparator.comparing(LeagueTableRow::getPoints).reversed()
+                .thenComparing(Comparator.comparing(LeagueTableRow::getGoalDifference).reversed())
+                .thenComparing(Comparator.comparing(LeagueTableRow::getGoalsFor).reversed()));
+
+        return table;
     }
 }
