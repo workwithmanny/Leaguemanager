@@ -19,11 +19,8 @@ public class SecurityConfig {
                         .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
                         .requestMatchers("/api/**").hasRole("ADMIN")
-                        .requestMatchers("/teams/new", "/teams/*/edit",
-                                "/players/new", "/players/*/edit").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST,
-                                "/teams", "/teams/**",
-                                "/players", "/players/**").hasRole("ADMIN")
+                        .requestMatchers("/teams/new", "/teams/*/edit", "/players/new", "/players/*/edit", "/fixtures/new", "/fixtures/*/result").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/teams", "/teams/**", "/players", "/players/**", "/fixtures", "/fixtures/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
