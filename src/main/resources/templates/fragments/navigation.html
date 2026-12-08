@@ -5,6 +5,10 @@
 <body>
 
 <nav th:fragment="navigation(active)">
+    <a class="brand" th:href="@{/}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f2b705" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7l4 3-1.5 4.5h-5L8 10z"></path></svg>
+        LEAGUE MANAGER
+    </a>
     <a th:href="@{/}" th:classappend="${active == 'home'} ? 'active'">Home</a>
     <a th:href="@{/teams}" th:classappend="${active == 'teams'} ? 'active'">Teams</a>
     <a th:href="@{/players}" th:classappend="${active == 'players'} ? 'active'">Players</a>

@@ -414,3 +414,9 @@ select:focus {
 .recent a.badge {
     text-decoration: none;
 }
+nav a.brand,
+nav a.brand:hover {
+    color: #ffffff;
+    background: none;
+    padding: 0;
+}
