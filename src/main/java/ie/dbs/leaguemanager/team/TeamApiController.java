@@ -53,16 +53,15 @@ public class TeamApiController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTeam(@PathVariable Long id) {
-        if (teamService.getTeamApiById(id) == null)
-            {
-                return ResponseEntity.notFound().build();
-            }
-
-            if (teamService.hasPlayers(id)) {
-                return ResponseEntity.status(HttpStatus.CONFLICT).build();
-            }
-
-            teamService.deleteTeam(id);
-            return ResponseEntity.noContent().build();
+        if (teamService.getTeamApiById(id) == null) {
+            return ResponseEntity.notFound().build();
         }
+
+        if (teamService.hasPlayers(id) || teamService.hasFixtures(id)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+
+        teamService.deleteTeam(id);
+        return ResponseEntity.noContent().build();
     }
+}

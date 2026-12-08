@@ -19,7 +19,7 @@
   </div>
 
   <div class="alert" th:if="${param.deleteError}">
-    This team still has players, so it can't be deleted. Delete or move its players first.
+    This team still has players or fixtures, so it can't be deleted. Remove them first.
   </div>
 
   <div class="recent" th:if="${!#lists.isEmpty(recentTeams)}">

@@ -104,7 +104,7 @@ public class TeamController {
 
     @PostMapping("/{id}/delete")
     public String deleteTeam(@PathVariable Long id) {
-        if (teamService.hasPlayers(id)) {
+        if (teamService.hasPlayers(id) || teamService.hasFixtures(id)) {
             return "redirect:/teams?deleteError";
         }
 
