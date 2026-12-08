@@ -1,5 +1,6 @@
 package ie.dbs.leaguemanager.team;
 
+import ie.dbs.leaguemanager.fixture.FixtureRepository;
 import ie.dbs.leaguemanager.player.PlayerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,7 @@ class TeamServiceTest {
     void setUp() {
         teamRepository = mock(TeamRepository.class);
         playerRepository = mock(PlayerRepository.class);
-        teamService = new TeamService(teamRepository, playerRepository);
+        teamService = new TeamService(teamRepository, playerRepository, mock(FixtureRepository.class));
     }
 
     @Test

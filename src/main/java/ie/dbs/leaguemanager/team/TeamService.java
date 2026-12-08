@@ -1,5 +1,6 @@
 package ie.dbs.leaguemanager.team;
 
+import ie.dbs.leaguemanager.fixture.FixtureRepository;
 import ie.dbs.leaguemanager.player.PlayerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,13 +18,16 @@ public class TeamService {
     private static final Logger logger = LoggerFactory.getLogger(TeamService.class);
     private final TeamRepository teamRepository;
     private final PlayerRepository playerRepository;
+    private final FixtureRepository fixtureRepository;
 
     public TeamService(TeamRepository teamRepository,
-                       PlayerRepository playerRepository) {
+                       PlayerRepository playerRepository,
+                       FixtureRepository fixtureRepository) {
         this.teamRepository = teamRepository;
         this.playerRepository = playerRepository;
+        this.fixtureRepository = fixtureRepository;
     }
-
+    
     @Transactional(readOnly = true)
     public List<Team> getTeams() {
         return teamRepository.findAll();
@@ -53,6 +57,11 @@ public class TeamService {
     @Transactional(readOnly = true)
     public boolean hasPlayers(Long id) {
         return playerRepository.existsByTeamId(id);
+    }
+
+    @Transactional(readOnly = true)
+    public boolean hasFixtures(Long id) {
+        return fixtureRepository.existsByHomeTeamIdOrAwayTeamId(id, id);
     }
 
     @Transactional
