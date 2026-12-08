@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>League Table</title>
+    <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navigation :: navigation(active='table')}"></div>
+
+<main>
+    <div class="header">
+        <div>
+            <h1>League Table</h1>
+            <p class="subtitle">3 points for a win, 1 for a draw. Worked out from the results.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <table>
+            <tr>
+                <th>Pos</th>
+                <th>Team</th>
+                <th>P</th>
+                <th>W</th>
+                <th>D</th>
+                <th>L</th>
+                <th>GF</th>
+                <th>GA</th>
+                <th>GD</th>
+                <th>Pts</th>
+            </tr>
+            <tr th:if="${#lists.isEmpty(table)}">
+                <td class="empty" colspan="10">No teams yet.</td>
+            </tr>
+            <tr th:each="row, stat : ${table}">
+                <td class="id" th:text="${stat.count}"></td>
+                <td class="name"><a th:href="@{/teams/{id}(id=${row.team.id})}" th:text="${row.team.name}"></a></td>
+                <td th:text="${row.played}"></td>
+                <td th:text="${row.won}"></td>
+                <td th:text="${row.drawn}"></td>
+                <td th:text="${row.lost}"></td>
+                <td th:text="${row.goalsFor}"></td>
+                <td th:text="${row.goalsAgainst}"></td>
+                <td th:text="${row.goalDifference}"></td>
+                <td><strong th:text="${row.points}"></strong></td>
+            </tr>
+        </table>
+    </div>
+
+    <p class="footer">Five-a-side League Manager</p>
+</main>
+
+</body>
+</html>
