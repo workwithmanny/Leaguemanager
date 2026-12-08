@@ -26,6 +26,12 @@ public class FixtureController {
         return "fixture/list";
     }
 
+    @GetMapping("/table")
+    public String showLeagueTable(Model model) {
+        model.addAttribute("table", fixtureService.getLeagueTable());
+        return "fixture/table";
+    }
+
     @GetMapping("/new")
     public String showCreateForm(Model model) {
         model.addAttribute("fixtureForm", new FixtureForm());
