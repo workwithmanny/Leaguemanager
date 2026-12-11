@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navigation :: navigation(active='profile')}"></div>
+
+<main>
+  <div class="form-card">
+    <h1>My Profile</h1>
+    <p class="subtitle">Your account details.</p>
+
+    <table>
+      <tr>
+        <td class="name">Username</td>
+        <td th:text="${account.username}"></td>
+      </tr>
+      <tr>
+        <td class="name">Role</td>
+        <td><span class="badge" th:text="${account.role}"></span></td>
+      </tr>
+      <tr>
+        <td class="name">Status</td>
+        <td th:text="${account.enabled} ? 'Active' : 'Disabled'"></td>
+      </tr>
+      <tr>
+        <td class="name">What you can do</td>
+        <td th:text="${account.role.name() == 'ADMIN'} ? 'View, create, edit and delete everything, and manage users' : 'View teams, players, fixtures and the league table'"></td>
+      </tr>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>

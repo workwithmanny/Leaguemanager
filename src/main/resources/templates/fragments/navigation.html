@@ -17,7 +17,7 @@
     <a th:href="@{/admin/users}" sec:authorize="hasRole('ADMIN')" th:classappend="${active == 'admin'} ? 'active'">Users</a>
 
     <div class="nav-end" sec:authorize="isAuthenticated()">
-        <span class="nav-user" sec:authentication="name">username</span>
+        <a class="nav-user" th:href="@{/profile}" th:classappend="${active == 'profile'} ? 'active'" sec:authentication="name">username</a>
         <form th:action="@{/logout}" method="post" class="inline-form">
             <button type="submit" class="btn-logout">Logout</button>
         </form>
