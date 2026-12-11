@@ -15,8 +15,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/login", "/error", "/css/**", "/js/**").permitAll()
-                        .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/", "/login", "/error", "/css/**", "/js/**", "/favicon.ico", "/apple-touch-icon*.png").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
                         .requestMatchers("/api/**").hasRole("ADMIN")
                         .requestMatchers("/teams/new", "/teams/*/edit", "/players/new", "/players/*/edit", "/fixtures/new", "/fixtures/*/result").hasRole("ADMIN")
