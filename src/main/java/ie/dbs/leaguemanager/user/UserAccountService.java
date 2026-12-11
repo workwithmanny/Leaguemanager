@@ -23,6 +23,11 @@ public class UserAccountService {
         return repository.findAll();
     }
 
+    @Transactional(readOnly = true)
+    public UserAccount findByUsername(String username) {
+        return repository.findByUsername(username).orElse(null);
+    }
+
     @Transactional
     public UserAccount createUser(CreateUserForm form) {
         String username = form.getUsername().trim().toLowerCase(Locale.ROOT);
