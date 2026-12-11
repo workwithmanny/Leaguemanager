@@ -16,6 +16,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/login", "/error", "/css/**", "/js/**", "/favicon.ico", "/apple-touch-icon*.png").permitAll()
+                        .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
                         .requestMatchers("/api/**").hasRole("ADMIN")
                         .requestMatchers("/teams/new", "/teams/*/edit", "/players/new", "/players/*/edit", "/fixtures/new", "/fixtures/*/result").hasRole("ADMIN")
@@ -34,7 +35,6 @@ public class SecurityConfig {
                 .httpBasic(withDefaults())
                 .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
                 .exceptionHandling(exception -> exception.accessDeniedPage("/access-denied"));
-
 
         return http.build();
     }
